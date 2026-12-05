@@ -104,3 +104,31 @@ footer{background:var(--ink);color:#cfe;font-size:14px;padding:18px 0 90px;text-
 .more{margin-top:36px}
 .more h2{font-size:22px;color:var(--teal2);margin-bottom:12px}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:40}
+
+/* hero v2: tile samples fanned like a showroom display */
+.hgrid{display:grid;gap:28px;align-items:center}
+@media(min-width:820px){.hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.kicker{display:inline-block;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;padding:2px 14px;font-size:14px;margin-bottom:10px}
+.fan{position:relative;height:min(78vw,380px);max-width:420px;width:100%;margin:0 auto}
+.fan img{position:absolute;top:4%;left:50%;width:38%;aspect-ratio:1/2;object-fit:cover;border-radius:10px;border:5px solid #fff;box-shadow:0 18px 36px #06404d66;transform-origin:50% 100%;transform:translateX(-50%) rotate(calc((var(--i) - 1) * 14deg));animation:fanin .9s ease-out both}
+.fan img:nth-child(2){z-index:2;top:0}
+@keyframes fanin{from{transform:translateX(-50%) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.fan img{animation:none}}
+.hero{padding-bottom:64px}
+.why{padding:36px 0 8px}
+.why h2,.steps h2{font-size:26px;color:var(--teal2);margin-bottom:16px}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:820px){.wgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.wi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.wi i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e2f7f6;color:var(--teal);margin-bottom:8px}
+.wi:nth-child(2) i{background:#fff0e8;color:var(--orange)}
+.wi:nth-child(3) i{background:#fff7d6;color:#b38600}
+.wi b{display:block;font-size:17px}
+.wi p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.6}
+.steps{padding:30px 0 0}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+@media(min-width:820px){.steps ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps li{counter-increment:s;position:relative;background:linear-gradient(135deg,var(--aqua),var(--teal2));color:#fff;border-radius:16px;padding:16px 70px 16px 16px}
+.steps li::before{content:counter(s,persian);position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:20px}
+.steps b{display:block;font-size:18px}
+.steps span{font-size:14px;opacity:.95}
