@@ -269,3 +269,11 @@ footer p{margin:8px 0 0;font-size:13px;opacity:.85}
 .lshare .lsend{grid-column:1/-1}
 .lurl{text-align:right;direction:rtl;line-height:1.9}
 .soc.ei{background:#ef7c00}.soc.rb{background:#6c2bd9}
+.post.twostep{display:block}
+.twostep .step{display:flex;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.twostep .sn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:18px}
+.twostep .step>div{flex:1}
+.twostep h3{font-size:16px;margin-bottom:8px}
+.twostep .pthumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.twostep .pthumbs img{aspect-ratio:4/5}
+.twostep .lurl{text-align:right;direction:rtl;line-height:1.9;font-size:14px}

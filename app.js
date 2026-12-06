@@ -77,9 +77,10 @@
     show();
     // fetch the images ahead of time so the share runs straight from the tap
     urls.forEach(function(url,i){fetch(url,{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){files[i]=new File([b],'malekceramic-'+(i+1)+'.jpg',{type:'image/jpeg'});done++;show()}).catch(function(){bad++;show()})});
-    p.querySelector('.copy').addEventListener('click',function(){copy(txt).then(function(){toast('متن کپی شد')},function(){toast('کپی نشد؛ متن را نگه دارید و کپی کنید')})});
+    var cpb=p.querySelector('.copy'); if(cpb)cpb.addEventListener('click',function(){copy(txt).then(function(){toast('متن کپی شد')},function(){toast('کپی نشد؛ متن را نگه دارید و کپی کنید')})});
+    var stx=p.querySelector('.sendtxt'); if(stx)stx.addEventListener('click',function(){if(navigator.share){navigator.share({text:txt}).catch(function(){})}else{copy(txt).then(function(){toast('پیام کپی شد؛ در کانال Paste کنید')})}});
     p.querySelector('.share').addEventListener('click',function(){
-      copy(txt).catch(function(){});
+      if(!p.classList.contains('twostep'))copy(txt).catch(function(){});
       var fs=files.filter(Boolean);
       if(fs.length<urls.length){toast('عکس‌ها هنوز آماده نیستند؛ چند ثانیه صبر کنید');return}
       // images only: many apps drop the pictures when text is attached. The caption is on the clipboard.
