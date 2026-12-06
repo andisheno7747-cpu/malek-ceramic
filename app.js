@@ -55,8 +55,9 @@
   var sh=$('#share');
   if(sh){
     sh.addEventListener('click',function(){
-      var url=location.href.split('#')[0], title=sh.dataset.title;
-      if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
+      var url=location.href.split('#')[0], title=sh.dataset.title, lb=document.querySelector('.lshare');
+      if(lb){lb.querySelector('.lsend').click();return}
+      if(navigator.share){navigator.share({text:title+'\n'+url}).catch(function(){});return}
       var done=function(){var t=document.createElement('div');t.className='toast';t.textContent='لینک کپی شد';document.body.appendChild(t);setTimeout(function(){t.remove()},2000)};
       if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('لینک:',url)})}else{prompt('لینک:',url)}
     });
@@ -98,9 +99,9 @@
   var box=document.querySelector('.lshare'); if(!box)return;
   var url=box.dataset.url, text=box.dataset.text;
   var toast=function(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2500)};
-  var copy=function(){var done=function(){toast('لینک کپی شد')};if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('لینک:',url)})}else{prompt('لینک:',url)}};
+  var copy=function(){var done=function(){toast('پیام و لینک کپی شد')};if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,function(){prompt('متن:',text)})}else{prompt('متن:',text)}};
   box.querySelector('.lcopy').addEventListener('click',copy);
   box.querySelector('.lsend').addEventListener('click',function(){
-    if(navigator.share){navigator.share({title:box.dataset.title,text:text,url:url}).catch(function(){});}else{copy()}
+    if(navigator.share){navigator.share({text:text}).catch(function(){});}else{copy()}
   });
 })();
