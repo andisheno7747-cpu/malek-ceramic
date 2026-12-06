@@ -92,3 +92,15 @@
     p.querySelector('.saveall').addEventListener('click',function(){p.querySelector('.save').hidden=false;p.querySelector('.save').scrollIntoView({behavior:'smooth'})});
   });
 })();
+
+// product page: share the LINK (no image files); the link preview shows the poster via og:image
+(function(){
+  var box=document.querySelector('.lshare'); if(!box)return;
+  var url=box.dataset.url, text=box.dataset.text;
+  var toast=function(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2500)};
+  var copy=function(){var done=function(){toast('لینک کپی شد')};if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('لینک:',url)})}else{prompt('لینک:',url)}};
+  box.querySelector('.lcopy').addEventListener('click',copy);
+  box.querySelector('.lsend').addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:box.dataset.title,text:text,url:url}).catch(function(){});}else{copy()}
+  });
+})();
