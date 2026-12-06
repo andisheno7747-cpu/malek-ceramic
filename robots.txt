@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /post.html
+
+Sitemap: https://malekceramic.com/sitemap.xml
