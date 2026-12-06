@@ -148,3 +148,6 @@ footer{background:var(--ink);color:#cfe;font-size:14px;padding:18px 0 90px;text-
 .pbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .pbtn .btn{padding:8px 6px;font-size:14px}
 .pbtn .share{grid-column:1/-1}
+.pthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.pthumbs img{aspect-ratio:1;object-fit:cover;border-radius:8px}
+.cnt{margin:6px 0 0;font-size:13px;color:var(--mute);text-align:center}

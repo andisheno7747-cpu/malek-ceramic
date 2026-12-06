@@ -66,14 +66,15 @@
   var toast=function(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)};
   var copy=function(txt){if(navigator.clipboard)return navigator.clipboard.writeText(txt);var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();return Promise.resolve()};
   posts.forEach(function(p){
-    var file=null, txt=p.querySelector('textarea').value, url=p.dataset.img;
-    // fetch the image ahead of time so the share runs straight from the tap
-    fetch(url).then(function(r){return r.blob()}).then(function(b){file=new File([b],url.split('/').pop(),{type:b.type||'image/jpeg'})}).catch(function(){});
+    var files=[], txt=p.querySelector('textarea').value, urls=p.dataset.imgs.split(',');
+    // fetch the images ahead of time so the share runs straight from the tap
+    urls.forEach(function(url,i){fetch(url).then(function(r){return r.blob()}).then(function(b){files[i]=new File([b],url.split('/').pop(),{type:b.type||'image/jpeg'})}).catch(function(){})});
     p.querySelector('.copy').addEventListener('click',function(){copy(txt).then(function(){toast('متن کپی شد')},function(){toast('کپی نشد؛ متن را نگه دارید و کپی کنید')})});
     p.querySelector('.share').addEventListener('click',function(){
       copy(txt).catch(function(){});
-      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],text:txt}).catch(function(){});
+      var fs=files.filter(Boolean);
+      if(fs.length&&navigator.canShare&&navigator.canShare({files:fs})){
+        navigator.share({files:fs,text:txt}).catch(function(){});
       }else if(navigator.share){navigator.share({text:txt}).catch(function(){})}
       else{toast('این گوشی ارسال مستقیم ندارد؛ عکس را ذخیره و متن را کپی کنید')}
     });
