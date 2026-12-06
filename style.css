@@ -155,3 +155,9 @@ footer{background:var(--ink);color:#cfe;font-size:14px;padding:18px 0 90px;text-
 .save{margin-top:12px;background:#fff7d6;border-radius:12px;padding:10px}
 .save p{margin:0 0 8px;font-size:14px}
 .save img{margin-bottom:8px;border-radius:8px}
+.post.sshare{display:block;margin:14px 0}
+.sshare h2{font-size:18px}
+.sshare .pthumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sshare .pthumbs img{aspect-ratio:4/5}
+.sshare .btn svg{width:20px;height:20px}
+.sshare .note{font-size:13px;color:var(--mute);margin:8px 0 0}
