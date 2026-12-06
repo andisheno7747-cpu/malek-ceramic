@@ -151,3 +151,7 @@ footer{background:var(--ink);color:#cfe;font-size:14px;padding:18px 0 90px;text-
 .pthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
 .pthumbs img{aspect-ratio:1;object-fit:cover;border-radius:8px}
 .cnt{margin:6px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.st{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--mute)}.st.ok{color:#178a55}.st.err{color:#c2410c}
+.save{margin-top:12px;background:#fff7d6;border-radius:12px;padding:10px}
+.save p{margin:0 0 8px;font-size:14px}
+.save img{margin-bottom:8px;border-radius:8px}

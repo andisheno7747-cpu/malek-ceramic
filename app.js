@@ -60,23 +60,32 @@
   }
 })();
 
-// owner page: share card image + caption to Telegram / Instagram via the phone's share sheet
+// owner page: share card images (+ caption copied) to Telegram / Instagram via the phone's share sheet
 (function(){
   var posts=document.querySelectorAll('.post'); if(!posts.length)return;
-  var toast=function(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)};
+  var toast=function(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)};
   var copy=function(txt){if(navigator.clipboard)return navigator.clipboard.writeText(txt);var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();return Promise.resolve()};
+  var ua=navigator.userAgent, iosOther=/iPhone|iPad/.test(ua)&&/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
   posts.forEach(function(p){
-    var files=[], txt=p.querySelector('textarea').value, urls=p.dataset.imgs.split(',');
+    var files=[], txt=p.querySelector('textarea').value, urls=p.dataset.imgs.split(','), st=p.querySelector('.st'), done=0, bad=0;
+    var F=function(n){return Number(n).toLocaleString('fa-IR')};
+    var show=function(){st.textContent=bad?('⚠️ '+F(bad)+' عکس دانلود نشد؛ صفحه را دوباره باز کنید'):(done<urls.length?('در حال آماده کردن عکس‌ها… '+F(done)+' از '+F(urls.length)):('✅ '+F(urls.length)+' عکس آماده‌ی ارسال'));st.className='st'+(bad?' err':done===urls.length?' ok':'')};
+    show();
     // fetch the images ahead of time so the share runs straight from the tap
-    urls.forEach(function(url,i){fetch(url).then(function(r){return r.blob()}).then(function(b){files[i]=new File([b],url.split('/').pop(),{type:b.type||'image/jpeg'})}).catch(function(){})});
+    urls.forEach(function(url,i){fetch(url,{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){files[i]=new File([b],'malekceramic-'+(i+1)+'.jpg',{type:'image/jpeg'});done++;show()}).catch(function(){bad++;show()})});
     p.querySelector('.copy').addEventListener('click',function(){copy(txt).then(function(){toast('متن کپی شد')},function(){toast('کپی نشد؛ متن را نگه دارید و کپی کنید')})});
     p.querySelector('.share').addEventListener('click',function(){
       copy(txt).catch(function(){});
       var fs=files.filter(Boolean);
-      if(fs.length&&navigator.canShare&&navigator.canShare({files:fs})){
-        navigator.share({files:fs,text:txt}).catch(function(){});
-      }else if(navigator.share){navigator.share({text:txt}).catch(function(){})}
-      else{toast('این گوشی ارسال مستقیم ندارد؛ عکس را ذخیره و متن را کپی کنید')}
+      if(fs.length<urls.length){toast('عکس‌ها هنوز آماده نیستند؛ چند ثانیه صبر کنید');return}
+      // images only: many apps drop the pictures when text is attached. The caption is on the clipboard.
+      if(navigator.canShare&&navigator.canShare({files:fs})){
+        navigator.share({files:fs}).then(function(){toast('اگر متن نیامد، در کادر توضیح نگه دارید و Paste بزنید')}).catch(function(err){if(err&&err.name!=='AbortError')toast('ارسال نشد: '+(err.message||err.name))});
+      }else{
+        p.querySelector('.save').hidden=false;
+        toast(iosOther?'این مرورگر عکس نمی‌فرستد. همین صفحه را در Safari باز کنید.':'این مرورگر ارسال عکس ندارد. از «ذخیره همه عکس‌ها» استفاده کنید.');
+      }
     });
+    p.querySelector('.saveall').addEventListener('click',function(){p.querySelector('.save').hidden=false;p.querySelector('.save').scrollIntoView({behavior:'smooth'})});
   });
 })();
