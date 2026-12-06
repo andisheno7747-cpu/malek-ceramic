@@ -10,16 +10,19 @@
     var run=function(){
       var t=toEn(q.value.trim().toLowerCase()), n=0;
       grid.querySelectorAll('.card').forEach(function(c){
-        var ok=(f==='all'||c.dataset.f===f)&&(!t||toEn(c.dataset.q.toLowerCase()).indexOf(t)>-1);
+        var ok=(f==='all'||c.dataset.f===f||(' '+(c.dataset.c||'')+' ').indexOf(' '+f+' ')>-1)&&(!t||toEn(c.dataset.q.toLowerCase()).indexOf(t)>-1);
         c.hidden=!ok; if(ok)n++;
       });
       $('#empty').hidden=n>0;
     };
     q.addEventListener('input',run);
-    document.querySelectorAll('.chips button').forEach(function(b){
+    var fb=document.querySelectorAll('.chips button,.cat');
+    fb.forEach(function(b){
       b.addEventListener('click',function(){
-        document.querySelectorAll('.chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-        f=b.dataset.f; run();
+        var on=!(b.classList.contains('cat')&&b.getAttribute('aria-pressed')==='true');
+        fb.forEach(function(x){x.setAttribute('aria-pressed',on?x===b:x.dataset.f==='all')});
+        f=on?b.dataset.f:'all'; run();
+        if(b.classList.contains('cat'))grid.scrollIntoView({behavior:'smooth',block:'start'});
       });
     });
   }
