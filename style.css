@@ -268,3 +268,4 @@ footer p{margin:8px 0 0;font-size:13px;opacity:.85}
 .lshare .pbtn{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lshare .lsend{grid-column:1/-1}
 .lurl{text-align:right;direction:rtl;line-height:1.9}
+.soc.ei{background:#ef7c00}.soc.rb{background:#6c2bd9}
