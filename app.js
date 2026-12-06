@@ -24,17 +24,29 @@
     });
   }
 
-  // box calculator on product pages: area x 1.05 / m2 per box, rounded up
+  // calculator: boxes (area x 1.05 / m2 per box, rounded up) and/or cost (area x 1.05 x price)
   var calc=$('.calc');
   if(calc){
-    var m2=parseFloat(calc.dataset.m2), per=parseInt(calc.dataset.per,10)||0, inp=$('#area'), res=$('#res');
+    var m2=parseFloat(calc.dataset.m2)||0, per=parseInt(calc.dataset.per,10)||0, price=parseFloat(calc.dataset.price)||0, inp=$('#area'), res=$('#res');
+    var empty=res.textContent;
     inp.addEventListener('input',function(){
       var a=parseFloat(toEn(inp.value));
-      if(!(a>0)){res.textContent='متراژ را وارد کنید تا تعداد کارتن (با ۵٪ اضافه برای برش) حساب شود.';return}
-      var boxes=Math.ceil(a*1.05/m2);
-      res.innerHTML='<b>'+fa(boxes)+' کارتن</b><br>'+(per?fa(boxes*per)+' عدد کاشی · ':'')+fa(+(boxes*m2).toFixed(2))+' متر مربع (حدودی؛ قبل از خرید با ما هماهنگ کنید)';
+      if(!(a>0)){res.textContent=empty;return}
+      var need=a*1.05, out='';
+      if(m2){var boxes=Math.ceil(need/m2);need=boxes*m2;out+='<b>'+fa(boxes)+' کارتن</b><br>'+(per?fa(boxes*per)+' عدد کاشی · ':'')+fa(+need.toFixed(2))+' متر مربع<br>'}
+      else{out+='حدود '+fa(+need.toFixed(2))+' متر مربع با احتساب برش<br>'}
+      if(price){out+='<b>'+fa(Math.round(need*price/1000)*1000)+' تومان</b><br>'}
+      res.innerHTML=out+'<small>حدودی است؛ قبل از خرید با ما هماهنگ کنید.</small>';
     });
   }
+
+  // photo gallery on product pages
+  document.querySelectorAll('.thumbs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      $('#bigi').src=b.dataset.src; $('#bigl').href=b.dataset.src; $('#bigc').textContent=b.dataset.cap;
+      document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    });
+  });
 
   // share the product link
   var sh=$('#share');
