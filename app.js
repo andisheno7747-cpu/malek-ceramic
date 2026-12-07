@@ -110,7 +110,7 @@
 (function(){
   var box=document.querySelector('.lshare'), b=box&&box.querySelector('.leitaa'); if(!b)return;
   b.addEventListener('click',function(){
-    var t=box.dataset.text, msg='پیام کپی شد؛ ایتا یا روبیکا را باز کنید، مخاطب را انتخاب کنید و Paste بزنید';
+    var t=box.dataset.text, msg='پیام کپی شد؛ ایتا را باز کنید، مخاطب را انتخاب کنید و Paste بزنید';
     var toast=function(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4000)};
     if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){prompt('متن:',t)})}else{prompt('متن:',t)}
   });
