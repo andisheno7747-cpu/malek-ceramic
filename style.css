@@ -277,3 +277,26 @@ footer p{margin:8px 0 0;font-size:13px;opacity:.85}
 .twostep .pthumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .twostep .pthumbs img{aspect-ratio:4/5}
 .twostep .lurl{text-align:right;direction:rtl;line-height:1.9;font-size:14px}
+
+/* ---- app install page + banner (v3) ---- */
+.apppg{padding:22px 0 30px}
+.apphero{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.apphero h1{margin:0 0 6px;font-size:22px}.apphero p{margin:0;color:#555;line-height:1.9}
+.appicon{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px #0002;flex:none}
+.appgrid{display:grid;gap:16px}@media(min-width:760px){.appgrid{grid-template-columns:1fr 1fr}}
+.appcard h2{font-size:18px;margin:0 0 12px}
+.appbtn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer}
+.appbtn.alt{background:#fff;color:var(--teal);border:2px solid var(--teal);margin-top:10px}
+.apppg .small{font-size:13px;color:#666;margin:8px 0}.apppg .center{text-align:center}
+.isteps{margin:14px 0 0;padding:0;list-style:none;counter-reset:st;line-height:1.95}
+.isteps li{counter-increment:st;position:relative;padding-inline-start:40px;margin-bottom:12px}
+.isteps li::before{content:counter(st,persian);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.appbtn[hidden],.pwa-manual[hidden],.appdone[hidden]{display:none}
+.appdone{background:#e7f7ee;color:#17663a;border-radius:12px;padding:12px 16px;font-weight:700;margin-bottom:14px}
+.applogo{width:200px;max-width:70%;margin:6px auto 10px;display:block}
+footer .applink{color:#fff;font-weight:800}
+.appbar{position:fixed;inset-inline:10px;top:10px;z-index:60;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 10px;box-shadow:0 8px 28px #0003;font-size:14px;animation:appin .35s ease}
+.appbar img{width:38px;height:38px;border-radius:9px}.appbar span{flex:1;line-height:1.6}
+.appbar a{background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:7px 14px}
+.appbar button{background:none;border:0;font-size:22px;color:#888;padding:0 4px;cursor:pointer}
+@keyframes appin{from{transform:translateY(-120%)}to{transform:none}}

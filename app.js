@@ -115,3 +115,40 @@
     if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){prompt('متن:',t)})}else{prompt('متن:',t)}
   });
 })();
+
+// ---- app: service worker (network first, always fresh), install page, install banner ----
+(function(){
+  var me=document.currentScript||document.querySelector('script[src*="app.js"]');
+  var base=me?new URL('.',me.src).href:'/';
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]')){
+    window.addEventListener('load',function(){navigator.serviceWorker.register(base+'sw.js').catch(function(){})});
+  }
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua), android=/Android/.test(ua), inApp=/SiteApp\//.test(ua);
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(ev){ev.preventDefault();deferred=ev;
+    document.querySelectorAll('.pwa-install').forEach(function(b){b.hidden=false});
+    document.querySelectorAll('.pwa-manual').forEach(function(p){p.hidden=true});});
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('.pwa-install'); if(!b||!deferred)return;
+    deferred.prompt(); deferred.userChoice.finally(function(){deferred=null;b.hidden=true});
+  });
+  // install page
+  var pg=document.querySelector('.apppg .appgrid');
+  if(pg){
+    if(standalone||inApp){document.querySelector('.appdone').hidden=false}
+    if(ios){pg.insertBefore(document.getElementById('iphone'),pg.firstChild)}
+    var cl=document.querySelector('.copylink');
+    if(cl)cl.addEventListener('click',function(){var u=location.href.split('#')[0];
+      var t=function(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},3000)};
+      if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t('لینک کپی شد؛ در Safari بچسبانید')},function(){prompt('لینک:',u)})}else{prompt('لینک:',u)}});
+  }
+  // small dismissible banner on phones that don't have the app yet
+  if(!pg&&!standalone&&!inApp&&(ios||android)&&document.querySelector('link[rel=manifest]')){
+    try{if(localStorage.getItem('appbar')==='x')return}catch(e){}
+    var bar=document.createElement('div');bar.className='appbar';
+    bar.innerHTML='<img src="'+base+'icons/icon-192.png" alt=""><span>اپلیکیشن <b>'+(document.querySelector('meta[name=apple-mobile-web-app-title]')||{}).content+'</b> را روی گوشی نصب کنید</span><a href="'+base+'app.html">نصب</a><button aria-label="بستن">×</button>';
+    bar.querySelector('button').addEventListener('click',function(){bar.remove();try{localStorage.setItem('appbar','x')}catch(e){}});
+    setTimeout(function(){document.body.appendChild(bar)},2500);
+  }
+})();
