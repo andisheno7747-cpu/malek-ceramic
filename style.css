@@ -300,3 +300,53 @@ footer .applink{color:#fff;font-weight:800}
 .appbar a{background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:7px 14px}
 .appbar button{background:none;border:0;font-size:22px;color:#888;padding:0 4px;cursor:pointer}
 @keyframes appin{from{transform:translateY(-120%)}to{transform:none}}
+
+/* ---- compact, app-like catalogue (v4) ---- */
+.kc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0 4px}
+.kc span{font-size:11.5px;line-height:1.5;padding:1px 8px;border-radius:7px;background:#f1eee7;color:var(--ink);white-space:nowrap}
+.cb .ty{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.views{display:flex;gap:4px;background:#fff;border-radius:10px;padding:3px;box-shadow:var(--sh)}
+.views button{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.views svg{width:18px;height:18px}.views button[aria-pressed=true]{background:var(--teal);color:#fff}
+@media(max-width:699px){
+  /* hero: short banner instead of a tall arch */
+  .hero{padding:10px 0 8px}
+  .tbar{padding-bottom:8px;margin-bottom:10px}.tbar h1{font-size:22px}.tbar p{font-size:12.5px}
+  .tbar .badge{font-size:11px;padding:6px 10px}
+  .hgrid{gap:10px}
+  .arch{aspect-ratio:16/8;max-width:none;border-radius:18px;box-shadow:0 8px 20px #1d2b2f1c}
+  .htxt h2{font-size:19px;line-height:1.5}.htxt h2 br{display:none}.htxt h2 em{margin-inline-start:4px}
+  .htxt p{display:none}
+  .newp{margin:8px 0}
+  .hbtn .btn{min-height:42px;font-size:14px;padding:6px 12px}
+  /* categories: one row of small round icons */
+  .cats{padding:4px 0}.st2{font-size:16px;margin-bottom:8px}
+  .cgrid{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+  .cat{flex:none;background:none;box-shadow:none;padding:0;border:0;gap:4px;width:64px}
+  .cat i{width:46px;height:46px;border:1.5px solid var(--line);background:#fff}.cat i svg{width:22px;height:22px}
+  .cat span{font-size:11.5px;line-height:1.4}
+  .cat[aria-pressed=true] i{border-color:var(--teal)}
+  /* search bar sticks under the header while scrolling */
+  .bar{position:sticky;top:62px;z-index:15;background:var(--bg);margin:0 -16px 10px;padding:8px 16px;gap:8px}
+  .bar h2{font-size:17px;flex:1 0 100%;margin:0}
+  #q{min-height:40px;font-size:15px;flex:1 1 140px;border-radius:10px}
+  .chips button{min-height:36px;padding:4px 12px;font-size:13.5px}
+  /* compact cards */
+  .grid{gap:8px}
+  .card{padding:5px;border-radius:12px}
+  .ph-img{aspect-ratio:1/1;border-radius:8px}
+  .tag{display:none}
+  .new{font-size:11px;padding:1px 8px;top:6px;right:6px}
+  .cb{padding:6px 2px 2px}.cb h3{font-size:15px}
+  .cb .pr{margin-top:2px}.cb .pr b{font-size:13px}.cb .pr span{font-size:11px}
+  .grid.v3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .grid.v3 .card{padding:4px}.grid.v3 .cb h3{font-size:13px}.grid.v3 .cb .ty{display:none}
+  .grid.v3 .kc span:nth-child(2){display:none}.grid.v3 .kc span{font-size:10.5px;padding:0 6px}
+  .grid.v3 .cb .pr b{font-size:11.5px}.grid.v3 .cb .pr span{display:none}
+  /* lower sections tighter */
+  .feats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .ft i{width:44px;height:44px}.ft i svg{width:22px;height:22px}.ft b{font-size:12px;line-height:1.5;display:block}.ft p{display:none}
+}
+@media(min-width:700px){.views{display:none}}
+@media(max-width:699px){.grid.v3 .pl{display:none}.grid.v3 .cb .pr b{white-space:nowrap}}

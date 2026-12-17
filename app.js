@@ -152,3 +152,11 @@
     setTimeout(function(){document.body.appendChild(bar)},2500);
   }
 })();
+
+// catalogue: 2 or 3 columns on phones (remembered)
+(function(){
+  var g=document.getElementById('grid'), v=document.querySelector('.views'); if(!g||!v)return;
+  var set=function(n){g.classList.toggle('v3',n==='3');v.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===n)});try{localStorage.setItem('cols',n)}catch(e){}};
+  try{var s=localStorage.getItem('cols');if(s)set(s)}catch(e){}
+  v.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)set(b.dataset.v)});
+})();
